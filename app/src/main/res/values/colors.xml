@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pilas Weather brand palette (light-friendly defaults; dynamic color overrides at runtime) -->
+    <color name="pilas_primary">#0288D1</color>
+    <color name="pilas_on_primary">#FFFFFF</color>
+    <color name="pilas_primary_container">#CCE8FB</color>
+    <color name="pilas_on_primary_container">#001E30</color>
+    <color name="pilas_secondary">#0097A7</color>
+    <color name="pilas_on_secondary">#FFFFFF</color>
+    <color name="pilas_secondary_container">#C9EEF2</color>
+    <color name="pilas_on_secondary_container">#002026</color>
+    <color name="pilas_tertiary">#7E525D</color>
+    <color name="pilas_on_tertiary">#FFFFFF</color>
+    <color name="pilas_tertiary_container">#FFD9E1</color>
+    <color name="pilas_on_tertiary_container">#31101A</color>
+    <color name="pilas_error">#BA1A1A</color>
+    <color name="pilas_on_error">#FFFFFF</color>
+    <color name="pilas_error_container">#FFDAD6</color>
+    <color name="pilas_on_error_container">#410002</color>
+    <color name="pilas_background">#F8F9FC</color>
+    <color name="pilas_on_background">#191C1F</color>
+    <color name="pilas_surface">#F8F9FC</color>
+    <color name="pilas_on_surface">#191C1F</color>
+    <color name="pilas_surface_variant">#DFE2E6</color>
+    <color name="pilas_on_surface_variant">#43474C</color>
+    <color name="pilas_outline">#73777D</color>
+    <color name="pilas_outline_variant">#C3C7CD</color>
+
+    <color name="pilas_dark_primary">#8ECEFF</color>
+    <color name="pilas_dark_on_primary">#00344F</color>
+    <color name="pilas_dark_primary_container">#004B70</color>
+    <color name="pilas_dark_on_primary_container">#CCE8FB</color>
+    <color name="pilas_dark_secondary">#86D2DE</color>
+    <color name="pilas_dark_on_secondary">#00363D</color>
+    <color name="pilas_dark_secondary_container">#004F58</color>
+    <color name="pilas_dark_on_secondary_container">#C9EEF2</color>
+    <color name="pilas_dark_tertiary">#EFBDCA</color>
+    <color name="pilas_dark_on_tertiary">#4A2530</color>
+    <color name="pilas_dark_tertiary_container">#633B46</color>
+    <color name="pilas_dark_on_tertiary_container">#FFD9E1</color>
+    <color name="pilas_dark_error">#FFB4AB</color>
+    <color name="pilas_dark_on_error">#690005</color>
+    <color name="pilas_dark_error_container">#93000A</color>
+    <color name="pilas_dark_on_error_container">#FFDAD6</color>
+    <color name="pilas_dark_background">#101418</color>
+    <color name="pilas_dark_on_background">#E1E2E6</color>
+    <color name="pilas_dark_surface">#101418</color>
+    <color name="pilas_dark_on_surface">#E1E2E6</color>
+    <color name="pilas_dark_surface_variant">#43474C</color>
+    <color name="pilas_dark_on_surface_variant">#C3C7CD</color>
+    <color name="pilas_dark_outline">#8D9199</color>
+    <color name="pilas_dark_outline_variant">#43474C</color>
+
+    <!-- Weather icon tint accents -->
+    <color name="sun_core">#FFC107</color>
+    <color name="cloud_light">#B0BEC5</color>
+    <color name="rain_blue">#4FC3F7</color>
+</resources>

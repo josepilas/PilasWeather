@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Fallback strings only. The real, complete set of user-facing strings lives in
+      the XML language packs (languages/*.xml) and is loaded at runtime by
+      core:localization. Android resource lookups here are a safety net so the
+      launcher/manifest can resolve labels before the localization engine boots.
+    -->
+    <string name="app_name">Pilas Weather</string>
+
+    <!-- Widget labels (manifest references) -->
+    <string name="widget_compact_label">Pilas Weather — Compact</string>
+    <string name="widget_horizontal_label">Pilas Weather — Horizontal</string>
+    <string name="widget_detailed_label">Pilas Weather — Detailed</string>
+    <string name="widget_minimalist_label">Pilas Weather — Minimalist</string>
+    <string name="widget_tracking_label">Pilas Weather — Forecast Tracking</string>
+</resources>

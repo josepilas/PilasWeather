@@ -1,0 +1,43 @@
+Pilas Weather — Third-Party Notices and Data Sources
+======================================================
+
+This project is licensed under the Mozilla Public License 2.0 (see LICENSE).
+This file collects attribution notices required by dependencies and data providers.
+
+Weather data
+------------
+- Open-Meteo (https://open-meteo.com/)
+  Weather forecasts, historical data, air quality and geocoding.
+  License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  "Weather data by Open-Meteo.com"
+  Open-Meteo aggregates several national meteorological models; the service
+  re-distributes them under Creative Commons BY 4.0 as listed at
+  https://open-meteo.com/en/terms
+- Weather radar tiles: RainViewer (https://rainviewer.com/)
+  Public API: https://www.rainviewer.com/api/weather-maps-api.html
+- Map tiles: OpenStreetMap contributors
+  (c) OpenStreetMap foundation, ODbL 1.0. https://www.openstreetmap.org/copyright
+  Rendered through the osmdroid library.
+
+Libraries
+---------
+The application is built on the following open-source libraries (group:artifact — license):
+
+- org.jetbrains.kotlin:kotlin-stdlib, kotlinx-coroutines, kotlinx-serialization — Apache-2.0
+- androidx.* (Compose, Room, DataStore, Glance, WorkManager, Lifecycle, Navigation,
+  Activity, AppCompat, Core) — Apache-2.0 (AndroidX is licensed Apache-2.0/SIL OFL for fonts)
+- com.google.dagger:hilt-* — Apache-2.0
+- com.squareup.okhttp3:okhttp, logging-interceptor — Apache-2.0
+- com.squareup.retrofit2:retrofit, converter-kotlinx-serialization — Apache-2.0
+- com.patrykandpatrick.vico:compose-m3 — Apache-2.0
+- org.osmdroid:osmdroid-android — Apache-2.0
+- junit:junit — EPL-1.0
+- com.google.truth:truth — Apache-2.0
+- org.robolectric:robolectric — MIT
+- app.cash.turbine:turbine — Apache-2.0
+
+Go toolchain utilities (tools/) are licensed under MPL-2.0 as part of this project
+and use only the Go standard library (BSD-3-Clause, https://golang.org/LICENSE).
+
+Fonts: weather glyphs are drawn as vector resources inside the app;
+no external font files are bundled.

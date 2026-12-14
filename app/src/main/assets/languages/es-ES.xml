@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Pilas Weather — Español (es-ES).
+  Validado con respecto al paquete base en-US (mismos identificadores y marcadores).
+-->
+
+<language
+    schemaVersion="1"
+    code="es-ES"
+    name="Spanish"
+    nativeName="Español (España)"
+    baseLanguage="en-US"
+    baseVersion="1.0.0"
+    direction="ltr">
+
+    <section name="general">
+        <string id="app_name">Pilas Weather</string>
+        <string id="loading">Cargando…</string>
+        <string id="cancel">Cancelar</string>
+        <string id="save">Guardar</string>
+        <string id="settings">Ajustes</string>
+        <string id="ok">OK</string>
+        <string id="done">Hecho</string>
+        <string id="retry">Reintentar</string>
+        <string id="delete">Eliminar</string>
+        <string id="search">Buscar</string>
+        <string id="back">Atrás</string>
+        <string id="more">Más</string>
+        <string id="refresh">Actualizar</string>
+        <string id="close">Cerrar</string>
+        <string id="edit">Editar</string>
+        <string id="provider_open_meteo">Open-Meteo</string>
+        <string id="source_and_time">Fuente: %1$s · Actualizado %2$s</string>
+        <string id="no_data">No hay datos disponibles</string>
+    </section>
+
+    <section name="weather">
+        <string id="temperature">Temperatura</string>
+        <string id="feels_like">Sensación térmica</string>
+        <string id="humidity">Humedad</string>
+        <string id="wind">Viento</string>
+        <string id="wind_gusts">Rachas de viento</string>
+        <string id="pressure">Presión</string>
+        <string id="precipitation">Precipitación</string>
+        <string id="uv_index">Índice UV</string>
+        <string id="cloud_cover">Nubosidad</string>
+        <string id="visibility">Visibilidad</string>
+        <string id="sunrise">Amanecer</string>
+        <string id="sunset">Atardecer</string>
+        <string id="current_weather">Tiempo actual</string>
+        <string id="condition">Condición</string>
+        <string id="updated">Actualizado</string>
+        <string id="last_update">Última actualización</string>
+        <string id="updated_ago">Actualizado hace %1$s</string>
+        <string id="may_be_outdated">Esta información puede estar desactualizada — mostrada desde la memoria caché sin conexión.</string>
+        <string id="cached_data">Datos en caché</string>
+        <string id="daily_high">Máxima</string>
+        <string id="daily_low">Mínima</string>
+        <string id="wind_beaufort_0">Calma</string>
+        <string id="wind_beaufort_1">Ventolina</string>
+        <string id="wind_beaufort_2">Brisa muy suave</string>
+        <string id="wind_beaufort_3">Brisa suave</string>
+        <string id="wind_beaufort_4">Brisa moderada</string>
+        <string id="wind_beaufort_5">Brisa fresca</string>
+        <string id="wind_beaufort_6">Brisa fuerte</string>
+        <string id="wind_beaufort_7">Viento moderado</string>
+        <string id="wind_beaufort_8">Viento fuerte</string>
+        <string id="wind_beaufort_9">Viento muy fuerte</string>
+        <string id="wind_beaufort_10">Tempestad</string>
+        <string id="wind_beaufort_11">Borrasca</string>
+        <string id="wind_beaufort_12">Viento huracanado</string>
+        <string id="wind_dir_n">N</string>
+        <string id="wind_dir_nne">NNE</string>
+        <string id="wind_dir_ne">NE</string>
+        <string id="wind_dir_ene">ENE</string>
+        <string id="wind_dir_e">E</string>
+        <string id="wind_dir_ese">ESE</string>
+        <string id="wind_dir_se">SE</string>
+        <string id="wind_dir_sse">SSE</string>
+        <string id="wind_dir_s">S</string>
+        <string id="wind_dir_ssw">SSO</string>
+        <string id="wind_dir_sw">SO</string>
+        <string id="wind_dir_wsw">OSO</string>
+        <string id="wind_dir_w">O</string>
+        <string id="wind_dir_wnw">ONO</string>
+        <string id="wind_dir_nw">NO</string>
+        <string id="wind_dir_nnw">NNO</string>
+        <string id="uv_low">Bajo</string>
+        <string id="uv_moderate">Moderado</string>
+        <string id="uv_high">Alto</string>
+        <string id="uv_very_high">Muy alto</string>
+        <string id="uv_extreme">Extremo</string>
+        <string id="condition_clear_sky">Cielo despejado</string>
+        <string id="condition_mostly_clear">Poco nuboso</string>
+        <string id="condition_partly_cloudy">Parcialmente nublado</string>
+        <string id="condition_overcast">Cubierto</string>
+        <string id="condition_fog">Niebla</string>
+        <string id="condition_drizzle">Llovizna</string>
+        <string id="condition_rain">Lluvia</string>
+        <string id="condition_freezing_rain">Lluvia helada</string>
+        <string id="condition_snow">Nieve</string>
+        <string id="condition_snow_grains">Cinarra</string>
+        <string id="condition_snow_showers">Chubascos de nieve</string>
+        <string id="condition_thunderstorm">Tormenta</string>
+        <string id="condition_thunderstorm_hail">Tormenta con granizo</string>
+        <string id="condition_unknown">Desconocido</string>
+    </section>
+
+    <section name="forecast">
+        <string id="hourly_forecast">Previsión por horas</string>
+        <string id="daily_forecast">Previsión por días</string>
+        <string id="today">Hoy</string>
+        <string id="tomorrow">Mañana</string>
+        <string id="next_24_hours">Próximas 24 horas</string>
+        <string id="next_7_days">Próximos 7 días</string>
+        <string id="temperature_chart">Temperatura</string>
+        <string id="precipitation_chart">Precipitación</string>
+        <string id="wind_chart">Viento</string>
+        <string id="humidity_chart">Humedad</string>
+        <string id="precipitation_probability">Probabilidad de precipitación</string>
+        <string id="rain_accumulation">Acumulación de lluvia</string>
+        <string id="apparent_temperature">Sensación térmica</string>
+        <string id="hourly_unavailable">La previsión por horas no está disponible para este proveedor.</string>
+    </section>
+
+    <section name="widgets">
+        <string id="current_weather">Tiempo actual</string>
+        <string id="weekly_forecast">Previsión semanal</string>
+        <string id="compact_description">Condiciones actuales compactas</string>
+        <string id="horizontal_description">Temperatura con franja horaria</string>
+        <string id="detailed_description">Vista completa actual y de varios días</string>
+        <string id="minimalist_description">Minimalista, muy personalizable</string>
+        <string id="tracking_description">Cambios en la previsión vigilada</string>
+        <string id="configure">Configurar widget</string>
+        <string id="choose_location">Elegir ubicación</string>
+        <string id="background_style">Estilo de fondo</string>
+        <string id="background_transparent">Transparente</string>
+        <string id="background_translucent">Translúcido</string>
+        <string id="background_solid">Sólido</string>
+        <string id="show_location_name">Mostrar nombre de la ubicación</string>
+        <string id="updated_time">Actualizado %1$s</string>
+        <string id="offline_cache">Sin conexión — caché de %1$s</string>
+    </section>
+
+    <section name="alerts">
+        <string id="title">Alertas</string>
+        <string id="official_alerts">Avisos meteorológicos oficiales</string>
+        <string id="no_official_alerts">Sin avisos oficiais para esta ubicación ahora mismo.</string>
+        <string id="official_disclaimer">Las predicciones internas son estimaciones — NO son avisos meteorológicos oficiales.</string>
+        <string id="notification_history">Historial de notificaciones</string>
+        <string id="no_notifications_yet">Todavía no hay notificaciones.</string>
+    </section>
+
+    <section name="notifications">
+        <string id="channel_daily_summary">Resumen diario del tiempo</string>
+        <string id="channel_daily_summary_desc">Resumen matinal de la previsión del día</string>
+        <string id="channel_precipitation">Precipitación inminente</string>
+        <string id="channel_precipitation_desc">Avisos cuando va a empezar a llover</string>
+        <string id="channel_temperature">Cambio significativo de temperatura</string>
+        <string id="channel_temperature_desc">Avisos cuando la temperatura prevista cambia notablemente</string>
+        <string id="channel_wind">Viento fuerte</string>
+        <string id="channel_wind_desc">Avisos de condiciones de viento fuerte</string>
+        <string id="channel_tracking">Actualizaciones de previsión</string>
+        <string id="channel_tracking_desc">Notificaciones cuando cambia una previsión vigilada</string>
+        <string id="daily_summary_title">Hoy en %1$s</string>
+        <string id="daily_summary_body">%1$s, máxima %2$s, mínima %3$s. %4$s</string>
+        <string id="precipitation_title">Lluvia prevista en %1$s</string>
+        <string id="precipitation_body">Precipitación probable hacia las %1$s (%2$s%% de probabilidad).</string>
+        <string id="temperature_drop_title">Más frío de lo previsto en %1$s</string>
+        <string id="temperature_rise_title">Más cálido de lo previsto en %1$s</string>
+        <string id="temperature_body">La previsión cambió %1$s respecto a la anterior.</string>
+        <string id="wind_title">Viento fuerte en %1$s</string>
+        <string id="wind_body">Rachas de hasta %1$s previstas.</string>
+        <string id="quiet_hours">Horario de silencio</string>
+        <string id="quiet_hours_desc">Sin notificaciones no críticas durante este periodo</string>
+    </section>
+
+    <section name="tracking">
+        <string id="title">Seguimiento de previsión</string>
+        <string id="subtitle">Vigila una fecha futura y recibe un aviso cuando cambie su previsión</string>
+        <string id="monitor_date">Vigilar una fecha</string>
+        <string id="choose_date">Elegir fecha</string>
+        <string id="start_monitoring">Empezar a vigilar</string>
+        <string id="stop">Dejar de vigilar</string>
+        <string id="pause">Pausar</string>
+        <string id="resume">Reanudar</string>
+        <string id="monitoring_active">Vigilancia activa</string>
+        <string id="monitoring_paused">En pausa</string>
+        <string id="latest_forecast">Previsión más reciente</string>
+        <string id="sensitivity">Sensibilidad</string>
+        <string id="sensitivity_low">Baja</string>
+        <string id="sensitivity_normal">Normal</string>
+        <string id="sensitivity_high">Alta</string>
+        <string id="sensitivity_custom">Personalizada</string>
+        <string id="threshold_temp">Cambio de temperatura</string>
+        <string id="threshold_precip_prob">Cambio en la probabilidad de precipitación</string>
+        <string id="threshold_precip_mm">Cambio en el volumen de precipitación</string>
+        <string id="threshold_wind">Cambio en la velocidad del viento</string>
+        <string id="horizon_error">Esa fecha está fuera del horizonte de previsión del proveedor (%1$s días).</string>
+        <string id="past_date_error">Esa fecha ya ha pasado.</string>
+        <string id="date_unavailable">La previsión para esta fecha ya no está disponible en el proveedor. Normalmente significa que la fecha salió del horizonte de previsión.</string>
+        <string id="forecast_changed_title">Actualización de previsión para %1$s</string>
+        <string id="forecast_changed_condition">La previsión cambió de %1$s a %2$s.</string>
+        <string id="forecast_changed_temp_down">La temperatura máxima bajó de %1$s a %2$s.</string>
+        <string id="forecast_changed_temp_up">La temperatura máxima subió de %1$s a %2$s.</string>
+        <string id="forecast_changed_min_temp_down">La temperatura mínima bajó de %1$s a %2$s.</string>
+        <string id="forecast_changed_min_temp_up">La temperatura mínima subió de %1$s a %2$s.</string>
+        <string id="forecast_changed_precip">La probabilidad de precipitación cambió de %1$s a %2$s.</string>
+        <string id="forecast_changed_rain">La precipitación prevista cambió de %1$s a %2$s.</string>
+        <string id="forecast_changed_wind">El viento previsto cambió de %1$s a %2$s.</string>
+        <string id="forecast_changed_thunder">Ahora se prevén tormentas.</string>
+        <string id="tap_to_view">Toca para ver la previsión actualizada.</string>
+        <string id="no_change_detected">Todavía no se han detectado cambios significativos.</string>
+        <string id="monitored_dates">Fechas vigiladas</string>
+        <string id="empty_state">Todavía no vigilas ninguna fecha. Elige una fecha futura para seguir cómo evoluciona su previsión.</string>
+    </section>
+
+    <section name="timeline">
+        <string id="title">Cronología de la previsión</string>
+        <string id="subtitle">Cómo evolucionó la previsión para %1$s</string>
+        <string id="retrieved">Obtenida el %1$s</string>
+        <string id="version">Versión de previsión %1$s</string>
+        <string id="historical_note">Datos históricos de previsión — cada entrada es una instantánea de lo que se predecía en ese momento, no tiempo observado.</string>
+        <string id="warmer">Más cálido</string>
+        <string id="colder">Más frío</string>
+        <string id="wetter">Más húmedo</string>
+        <string id="drier">Más seco</string>
+        <string id="windier">Más ventoso</string>
+        <string id="calmer">Más calmado</string>
+        <string id="unchanged">Sin cambios</string>
+        <string id="compared_to_previous">Comparado con la instantánea anterior</string>
+    </section>
+
+    <section name="locations">
+        <string id="title">Ubicaciones</string>
+        <string id="search_hint">Buscar una ciudad…</string>
+        <string id="use_my_location">Usar mi ubicación</string>
+        <string id="location_permission_explanation">Pilas Weather solo usa tu ubicación cuando lo pides, para encontrar la estación meteorológica más cercana. Siempre puedes buscar ciudades manualmente.</string>
+        <string id="grant_permission">Conceder permiso</string>
+        <string id="permission_denied">Permiso de ubicación denegado — puedes buscar ciudades manualmente.</string>
+        <string id="no_results">No se encontraron ciudades para «%1$s».</string>
+        <string id="already_saved">Esta ubicación ya está guardada.</string>
+        <string id="set_primary">Establecer como principal</string>
+        <string id="primary_location">Principal</string>
+        <string id="remove">Quitar</string>
+        <string id="removed">Ubicación eliminada.</string>
+        <string id="current_location">Ubicación actual</string>
+        <string id="favorites">Favoritas</string>
+        <string id="no_locations">Sin ubicaciones guardadas. Busca una ciudad o usa tu ubicación.</string>
+        <string id="locating">Localizando…</string>
+        <string id="location_unavailable">No se pudo determinar tu ubicación.</string>
+    </section>
+
+    <section name="settings">
+        <string id="title">Ajustes</string>
+        <string id="appearance">Apariencia</string>
+        <string id="theme">Tema</string>
+        <string id="theme_light">Claro</string>
+        <string id="theme_dark">Oscuro</string>
+        <string id="theme_system">Sistema</string>
+        <string id="dynamic_color">Color dinámico</string>
+        <string id="dynamic_color_desc">Seguir la paleta del fondo de pantalla (Android 12+)</string>
+        <string id="language">Idioma</string>
+        <string id="language_desc">Idioma de la interfaz — instala paquetes de la comunidad</string>
+        <string id="import_language">Importar paquete de idioma</string>
+        <string id="export_language">Exportar paquete de idioma</string>
+        <string id="uninstall_language">Eliminar paquete de idioma</string>
+        <string id="builtin">Integrado</string>
+        <string id="installed">Instalado</string>
+        <string id="import_success">Paquete de idioma «%1$s» instalado.</string>
+        <string id="import_failed">Error al importar: %1$s</string>
+        <string id="import_warnings">Importado con avisos: %1$s</string>
+        <string id="units">Unidades</string>
+        <string id="unit_temperature">Temperatura</string>
+        <string id="unit_wind">Velocidad del viento</string>
+        <string id="unit_pressure">Presión</string>
+        <string id="unit_precipitation">Precipitación</string>
+        <string id="unit_celsius">Celsius (°C)</string>
+        <string id="unit_fahrenheit">Fahrenheit (°F)</string>
+        <string id="unit_kelvin">Kelvin (K)</string>
+        <string id="unit_kmh">km/h</string>
+        <string id="unit_ms">m/s</string>
+        <string id="unit_mph">mph</string>
+        <string id="unit_knots">nudos</string>
+        <string id="unit_hpa">hPa</string>
+        <string id="unit_mmhg">mmHg</string>
+        <string id="unit_inhg">inHg</string>
+        <string id="unit_mm">mm</string>
+        <string id="unit_inches">pulgadas</string>
+        <string id="notifications_header">Notificaciones</string>
+        <string id="notif_daily_summary">Resumen diario</string>
+        <string id="notif_daily_summary_desc">Un resumen matinal de la previsión de hoy</string>
+        <string id="notif_precipitation">Precipitación inminente</string>
+        <string id="notif_precipitation_desc">Lluvia que empezará pronto cerca de ti</string>
+        <string id="notif_temperature">Cambios de temperatura</string>
+        <string id="notif_temperature_desc">Cuando la previsión cambie significativamente</string>
+        <string id="notif_wind">Viento fuerte</string>
+        <string id="notif_wind_desc">Condiciones de viento intenso previstas</string>
+        <string id="notif_tracking">Actualizaciones de seguimiento</string>
+        <string id="notif_tracking_desc">Cambios en las fechas que vigilas</string>
+        <string id="notif_schedule">Programación de notificaciones</string>
+        <string id="notif_morning_time">Hora del resumen diario</string>
+        <string id="notif_quiet_hours">Horario de silencio</string>
+        <string id="notif_thresholds">Umbrales</string>
+        <string id="threshold_temp_desc">Avisar cuando la temperatura prevista cambie al menos esto</string>
+        <string id="threshold_precip_desc">Avisar cuando la probabilidad de precipitación supere este nivel</string>
+        <string id="threshold_wind_desc">Avisar cuando las rachas superen esta velocidad</string>
+        <string id="about">Acerca de</string>
+        <string id="about_app">Tiempo libre y de código abierto. Licencia MPL-2.0, sin anuncios, sin rastreo.</string>
+        <string id="about_data">Datos meteorológicos de Open-Meteo (CC BY 4.0).</string>
+        <string id="about_version">Versión %1$s</string>
+        <string id="view_source">Código fuente y licencias</string>
+        <string id="refresh_interval">Actualización en segundo plano</string>
+        <string id="refresh_interval_desc">Los widgets y las notificaciones se actualizan aproximadamente en este intervalo, según las políticas de batería del sistema</string>
+    </section>
+
+    <section name="errors">
+        <string id="network">Sin conexión a internet. Mostrando información guardada.</string>
+        <string id="provider">No se pudo contactar con el proveedor meteorológico. Inténtalo más tarde.</string>
+        <string id="provider_rate_limited">El proveedor meteorológico está ocupado ahora. Prueba pronto.</string>
+        <string id="empty">Aún no hay información meteorológica para esta ubicación.</string>
+        <string id="location_resolve">No se pudo resolver esta ubicación guardada. Puede que se haya eliminado.</string>
+        <string id="forecast_unavailable">La previsión para esta fecha no está disponible.</string>
+        <string id="unexpected">Algo salió mal.</string>
+    </section>
+
+    <section name="maps">
+        <string id="title">Mapas</string>
+        <string id="radar">Radar</string>
+        <string id="clouds">Nubes</string>
+        <string id="wind_layer">Viento</string>
+        <string id="temperature_layer">Temperatura</string>
+        <string id="precipitation_layer">Precipitación</string>
+        <string id="radar_last_frame">Más reciente</string>
+        <string id="radar_play">Reproducir radar</string>
+        <string id="radar_pause">Pausar</string>
+        <string id="layer_unavailable">Esta capa aún no está disponible.</string>
+        <string id="attribution_osm">© Colaboradores de OpenStreetMap</string>
+    </section>
+
+    <section name="airquality">
+        <string id="title">Calidad del aire</string>
+        <string id="us_aqi">ICA EE. UU.</string>
+        <string id="european_aqi">ICA Europeo</string>
+        <string id="pm25">PM2,5</string>
+        <string id="pm10">PM10</string>
+        <string id="good">Buena</string>
+        <string id="moderate">Moderada</string>
+        <string id="unhealthy_sensitive">Insalubre para grupos sensibles</string>
+        <string id="unhealthy">Insalubre</string>
+        <string id="very_unhealthy">Muy insalubre</string>
+        <string id="hazardous">Peligrosa</string>
+        <string id="unavailable">Los datos de calidad del aire no están disponibles para esta ubicación.</string>
+    </section>
+
+    <section name="units">
+        <string id="celsius">°C</string>
+        <string id="fahrenheit">°F</string>
+        <string id="kelvin">K</string>
+        <string id="kmh">km/h</string>
+        <string id="ms">m/s</string>
+        <string id="mph">mph</string>
+        <string id="knots">nudos</string>
+        <string id="hpa">hPa</string>
+        <string id="mm">mm</string>
+        <string id="inches">pulg</string>
+        <string id="percent">%</string>
+    </section>
+
+</language>

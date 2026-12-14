@@ -1,0 +1,27 @@
+# Build outputs
+build/
+.gradle/
+local.properties
+.toolchain/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild
+.cxx/
+
+# Go
+tools/langcheck/langcheck
+tools/**/*.test
+
+# Secrets
+*.jks
+*.keystore
+!debug.keystore
+key.properties
+.env
+
+# Kotlin build cache
+.kotlin/
