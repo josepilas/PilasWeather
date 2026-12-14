@@ -1,12 +1,10 @@
 package com.josepilas.weather.widgets.shared
 
 import android.content.Context
-import androidx.glance.appwidget.GlanceId
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.currentState
-import androidx.glance.GlanceId as WidgetGlanceId
 import com.josepilas.weather.core.database.entity.WeatherCacheEntity
 import com.josepilas.weather.core.common.model.WeatherBundle
 import com.josepilas.weather.core.common.model.WeatherCondition

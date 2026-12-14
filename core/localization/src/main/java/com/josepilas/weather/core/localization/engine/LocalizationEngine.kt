@@ -1,7 +1,7 @@
 package com.josepilas.weather.core.localization.engine
 
-import com.josepilas.weather.core.localization.LanguagePack
-import com.josepilas.weather.core.localization.TextDirection
+import com.josepilas.weather.core.localization.model.LanguagePack
+import com.josepilas.weather.core.localization.model.TextDirection
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -74,7 +74,10 @@ class LocalizationEngine @Inject constructor() {
         // Also honor simple %s/%d sequentially for legacy packs.
         if (args.isNotEmpty() && "%s" in result) {
             var i = 0
-            result = result.replace("%s") { (args.getOrNull(i++)?.toString()) ?: "" }
+            while ("%s" in result && i < args.size) {
+                result = result.replaceFirst("%s", args[i]?.toString() ?: "")
+                i++
+            }
         }
         return result
     }

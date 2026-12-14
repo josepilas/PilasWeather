@@ -106,18 +106,23 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
     debugImplementation(libs.compose.ui.tooling)
     implementation(libs.compose.ui.tooling.preview)
 
     // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.hilt.work)
     ksp(libs.hilt.ext.compiler)
 
     // Work
     implementation(libs.work.runtime.ktx)
+
+    // Glance (widget receivers registered by the app)
+    implementation(libs.glance.appwidget)
 
     // Serialization (for navigation routes with arguments)
     implementation(libs.kotlinx.serialization.json)

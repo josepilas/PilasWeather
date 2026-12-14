@@ -36,6 +36,7 @@ android {
 dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:localization"))
+    implementation(libs.datastore.preferences)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.work.runtime.ktx)

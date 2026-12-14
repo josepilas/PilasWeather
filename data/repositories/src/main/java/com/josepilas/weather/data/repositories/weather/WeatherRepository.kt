@@ -61,7 +61,9 @@ class WeatherRepository @Inject constructor(
         val cacheAge = cached?.let { Instant.now().toEpochMilli() - it.fetchedAtMillis } ?: Long.MAX_VALUE
 
         if (!forceRefresh && cached != null && cacheAge < FRESH_WINDOW_MS) {
-            return@withContext WeatherResult.Cached(decodeBundle(cached.bundleJson, location))
+            decodeBundle(cached.bundleJson, location)?.let { bundle ->
+                return@withContext WeatherResult.Cached(bundle)
+            }
         }
 
         val mutex = refreshMutexes.getOrPut(location.id) { Mutex() }
@@ -70,7 +72,9 @@ class WeatherRepository @Inject constructor(
             val nowCached = weatherCacheDao.byLocation(location.id)
             val nowAge = nowCached?.let { Instant.now().toEpochMilli() - it.fetchedAtMillis } ?: Long.MAX_VALUE
             if (!forceRefresh && nowCached != null && nowAge < FRESH_WINDOW_MS) {
-                return@withContext WeatherResult.Cached(decodeBundle(nowCached.bundleJson, location))
+                decodeBundle(nowCached.bundleJson, location)?.let { bundle ->
+                    return@withContext WeatherResult.Cached(bundle)
+                }
             }
 
             val provider = providerRegistry.defaultProvider
@@ -91,8 +95,9 @@ class WeatherRepository @Inject constructor(
                 )
                 WeatherResult.Fresh(bundle)
             } catch (t: Throwable) {
-                if (nowCached != null) {
-                    WeatherResult.Cached(decodeBundle(nowCached.bundleJson, location))
+                val fallback = nowCached?.let { decodeBundle(it.bundleJson, location) }
+                if (fallback != null) {
+                    WeatherResult.Cached(fallback)
                 } else {
                     WeatherResult.Error(t)
                 }

@@ -1,6 +1,6 @@
 package com.josepilas.weather.data.weather.api
 
-import com.josepilas.weather.core.network.api.OpenMeteoForecastResponse
+import com.josepilas.weather.data.weather.dto.OpenMeteoForecastResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -30,7 +30,7 @@ interface OpenMeteoForecastApi {
         const val CURRENT_FIELDS =
             "temperature_2m,relative_humidity_2m,apparent_temperature,is_day," +
                 "precipitation,weather_code,cloud_cover,pressure_msl," +
-                "wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+                "wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index"
 
         const val HOURLY_FIELDS =
             "temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature," +

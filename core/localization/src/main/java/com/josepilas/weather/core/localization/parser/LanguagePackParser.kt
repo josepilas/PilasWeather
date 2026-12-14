@@ -1,9 +1,9 @@
 package com.josepilas.weather.core.localization.parser
 
-import com.josepilas.weather.core.localization.LanguagePack
-import com.josepilas.weather.core.localization.LanguagePackIssue
-import com.josepilas.weather.core.localization.SchemaVersion
-import com.josepilas.weather.core.localization.TextDirection
+import com.josepilas.weather.core.localization.model.LanguagePack
+import com.josepilas.weather.core.localization.model.LanguagePackIssue
+import com.josepilas.weather.core.localization.model.SchemaVersion
+import com.josepilas.weather.core.localization.model.TextDirection
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
 import org.xmlpull.v1.XmlPullParserFactory

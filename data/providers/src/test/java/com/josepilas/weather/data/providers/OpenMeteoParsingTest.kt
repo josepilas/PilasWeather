@@ -1,10 +1,10 @@
 package com.josepilas.weather.data.providers
 
 import com.josepilas.weather.core.common.model.WeatherCondition
-import com.josepilas.weather.core.network.api.OpenMeteoForecastResponse
-import com.josepilas.weather.core.network.api.OpenMeteoCurrent
-import com.josepilas.weather.core.network.api.OpenMeteoDaily
-import com.josepilas.weather.core.network.api.OpenMeteoHourly
+import com.josepilas.weather.data.weather.dto.OpenMeteoForecastResponse
+import com.josepilas.weather.data.weather.dto.OpenMeteoCurrent
+import com.josepilas.weather.data.weather.dto.OpenMeteoDaily
+import com.josepilas.weather.data.weather.dto.OpenMeteoHourly
 import com.josepilas.weather.data.providers.openmeteo.toBundle
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals

@@ -1,10 +1,18 @@
 package com.josepilas.weather.app
 
 import android.app.Application
+import android.content.Context
+import androidx.glance.appwidget.updateAll
 import com.josepilas.weather.core.notifications.SyncSchedulerBridge
-import com.josepilas.weather.core.notifications.WeatherNotifier
+import com.josepilas.weather.tracking.WeatherNotifier
+import com.josepilas.weather.widgets.compact.CompactWidget
+import com.josepilas.weather.widgets.detailed.DetailedWidget
+import com.josepilas.weather.widgets.horizontal.HorizontalWidget
+import com.josepilas.weather.widgets.minimalist.MinimalistWidget
 import com.josepilas.weather.widgets.shared.WidgetRefresher
+import com.josepilas.weather.widgets.shared.WidgetUpdater
 import com.josepilas.weather.widgets.shared.WeatherSyncSchedulerImpl
+import com.josepilas.weather.widgets.tracking.TrackingWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,8 +34,21 @@ class AppBootstrap @Inject constructor(
 
     fun onAppCreated(app: Application) {
         WidgetRefresher.impl = com.josepilas.weather.widgets.shared.RepositoryRefresher(weatherRepository)
-        SyncSchedulerBridge.impl = WeatherSyncSchedulerImpl()
+        WidgetUpdater.impl = object : WidgetUpdater.Updater {
+            override suspend fun updateAll(context: Context) {
+                listOf(
+                    CompactWidget(),
+                    HorizontalWidget(),
+                    DetailedWidget(),
+                    MinimalistWidget(),
+                    TrackingWidget(),
+                ).forEach { widget ->
+                    runCatching { widget.updateAll(context) }
+                }
+            }
+        }
+        SyncSchedulerBridge.impl = WeatherSyncSchedulerImpl
         scope.launch { notifier.ensureChannels() }
-        WeatherSyncSchedulerImpl().schedulePeriodic(app)
+        WeatherSyncSchedulerImpl.schedulePeriodic(app)
     }
 }

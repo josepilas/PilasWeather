@@ -1,6 +1,8 @@
 package com.josepilas.weather.tracking
 
 import com.josepilas.weather.core.database.entity.ForecastSnapshotEntity
+import com.josepilas.weather.core.common.model.isPrecipitating
+import com.josepilas.weather.core.common.model.isThunderstorm
 
 /**
  * Sensitivity presets for forecast-change detection.

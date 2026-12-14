@@ -1,4 +1,4 @@
-package com.josepilas.weather.core.database
+package com.josepilas.weather.core.database.dao
 
 import androidx.room.Dao
 import androidx.room.Insert

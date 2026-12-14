@@ -42,6 +42,8 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:localization"))
     implementation(project(":data:repositories"))
+    implementation(project(":widgets:compact"))
+    implementation(libs.datastore.preferences)
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
     // Compose (BOM-pinned)

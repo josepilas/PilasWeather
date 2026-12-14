@@ -3,12 +3,13 @@ package com.josepilas.weather.widgets.detailed
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.ActionRunCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -44,7 +45,7 @@ fun DetailedContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.cor
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
+            .then(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
             .clickable(actionRunCallback<RefreshAction>())
             .padding(12.dp),
     ) {
@@ -52,7 +53,7 @@ fun DetailedContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.cor
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 glyphFor(data.condition, data.isDay),
-                style = androidx.glance.text.TextStyle(fontSize = androidx.compose.ui.unit.sp.TextUnit(24f)),
+                style = androidx.glance.text.TextStyle(fontSize = 24.sp),
                 modifier = GlanceModifier.padding(end = 8.dp),
             )
             val temp = data.temperatureC?.let { com.josepilas.weather.widgets.shared.WidgetFmt.temperature(it) } ?: "–"

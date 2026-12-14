@@ -79,7 +79,7 @@ class LocalizationEngineTest {
             </language>
         """.trimIndent()
         val result = LanguagePackParser.parse(StringReader(dup))
-        assertTrue(result.issues.any { it is com.josepilas.weather.core.localization.LanguagePackIssue.DuplicateId })
+        assertTrue(result.issues.any { it is com.josepilas.weather.core.localization.model.LanguagePackIssue.DuplicateId })
         assertTrue(result.issues.any { it.isError })
     }
 
@@ -90,7 +90,7 @@ class LocalizationEngineTest {
         val issues = LanguagePackParser.validateAgainstBase(es, base)
         // es lacks source_and_time
         assertTrue(
-            issues.any { it is com.josepilas.weather.core.localization.LanguagePackIssue.MissingTranslation },
+            issues.any { it is com.josepilas.weather.core.localization.model.LanguagePackIssue.MissingTranslation },
         )
         // missing translations do NOT block import
         assertFalse(issues.any { it.isError })
@@ -109,7 +109,7 @@ class LocalizationEngineTest {
         val base = LanguagePackParser.parse(StringReader(baseXml)).pack!!
         val pack = LanguagePackParser.parse(StringReader(bad)).pack!!
         val issues = LanguagePackParser.validateAgainstBase(pack, base)
-        assertTrue(issues.any { it is com.josepilas.weather.core.localization.LanguagePackIssue.PlaceholderMismatch })
+        assertTrue(issues.any { it is com.josepilas.weather.core.localization.model.LanguagePackIssue.PlaceholderMismatch })
     }
 
     @Test
@@ -120,7 +120,7 @@ class LocalizationEngineTest {
             </language>
         """.trimIndent()
         val result = LanguagePackParser.parse(StringReader(future))
-        assertTrue(result.issues.any { it is com.josepilas.weather.core.localization.LanguagePackIssue.IncompatibleSchema })
+        assertTrue(result.issues.any { it is com.josepilas.weather.core.localization.model.LanguagePackIssue.IncompatibleSchema })
     }
 
     @Test

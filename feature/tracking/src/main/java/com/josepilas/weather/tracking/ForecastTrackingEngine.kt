@@ -2,7 +2,6 @@ package com.josepilas.weather.tracking
 
 import com.josepilas.weather.core.database.entity.ForecastMonitorEntity
 import com.josepilas.weather.core.database.entity.ForecastSnapshotEntity
-import com.josepilas.weather.core.notifications.WeatherNotifier
 import javax.inject.Inject
 import javax.inject.Singleton
 

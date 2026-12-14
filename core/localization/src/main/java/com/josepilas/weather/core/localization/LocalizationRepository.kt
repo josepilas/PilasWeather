@@ -6,11 +6,14 @@ import com.josepilas.weather.core.database.dao.LanguagePackDao
 import com.josepilas.weather.core.database.entity.LanguagePackEntity
 import com.josepilas.weather.core.localization.engine.LocalizationEngine
 import com.josepilas.weather.core.localization.model.LanguagePack
+import com.josepilas.weather.core.localization.model.LanguagePackIssue
+import com.josepilas.weather.core.localization.model.TextDirection
 import com.josepilas.weather.core.localization.parser.LanguagePackParser
 import com.josepilas.weather.core.localization.parser.SchemaConstants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -21,7 +24,7 @@ import javax.inject.Singleton
 
 /**
  * Central localization repository:
- *  - loads builtin packs from assets (`languages/*.xml`),
+ *  - loads builtin packs from assets (the `languages` folder),
  *  - loads user packs from Room (installed via SAF import),
  *  - runs full validation on import (XXE-safe parse + base-pack diff),
  *  - exposes the active LocalizationEngine state to every layer.
@@ -160,10 +163,10 @@ class LocalizationRepository @Inject constructor(
         val strings = pack.strings
         val json = sectionJson.encodeToString(
             kotlinx.serialization.builtins.MapSerializer(
-                kotlinx.serialization.builtins.serializer<String>(),
+                String.serializer(),
                 kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
+                    String.serializer(),
+                    String.serializer(),
                 ),
             ),
             strings,
@@ -183,10 +186,10 @@ class LocalizationRepository @Inject constructor(
     private fun packFromEntity(entity: LanguagePackEntity): LanguagePack {
         val strings = sectionJson.decodeFromString(
             kotlinx.serialization.builtins.MapSerializer(
-                kotlinx.serialization.builtins.serializer<String>(),
+                String.serializer(),
                 kotlinx.serialization.builtins.MapSerializer(
-                    kotlinx.serialization.builtins.serializer<String>(),
-                    kotlinx.serialization.builtins.serializer<String>(),
+                    String.serializer(),
+                    String.serializer(),
                 ),
             ),
             entity.packJson,

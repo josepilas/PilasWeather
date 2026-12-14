@@ -15,6 +15,7 @@ import com.josepilas.weather.core.database.entity.ForecastMonitorEntity
 import com.josepilas.weather.core.database.entity.ForecastSnapshotEntity
 import com.josepilas.weather.core.database.entity.NotificationLogEntity
 import com.josepilas.weather.core.localization.engine.LocalizationEngine
+import com.josepilas.weather.core.notifications.QuietHours
 import javax.inject.Inject
 import javax.inject.Singleton
 

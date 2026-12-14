@@ -181,7 +181,7 @@ private fun HourlyStrip(hours: List<HourlyForecast>, tempUnit: Units.Temperature
         items(hours) { hour ->
             Column(
                 Modifier.width(64.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
             ) {
                 Text(

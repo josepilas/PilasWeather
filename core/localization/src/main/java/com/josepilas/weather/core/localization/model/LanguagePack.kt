@@ -1,4 +1,4 @@
-package com.josepilas.weather.core.localization
+package com.josepilas.weather.core.localization.model
 
 /**
  * Parsed representation of one XML language pack.

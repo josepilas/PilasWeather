@@ -1,7 +1,10 @@
 package com.josepilas.weather.core.network
 
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 
 /**
@@ -25,8 +28,8 @@ object NetworkFactory {
             }
         if (enableLogging) {
             builder.addInterceptor(
-                com.squareup.okhttp3.logging.HttpLoggingInterceptor().apply {
-                    level = com.squareup.okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
+                HttpLoggingInterceptor().apply {
+                    level = HttpLoggingInterceptor.Level.BASIC
                 },
             )
         }
@@ -38,10 +41,7 @@ object NetworkFactory {
             .baseUrl(baseUrl)
             .client(client)
             .addConverterFactory(
-                retrofit2.converter.kotlinx.serialization.asConverterFactory(
-                    json,
-                    okhttp3.MediaType.get("application/json"),
-                ),
+                json.asConverterFactory("application/json".toMediaType()),
             )
             .build()
 }

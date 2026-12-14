@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.LayoutDirection
-import com.josepilas.weather.core.localization.TextDirection
+import com.josepilas.weather.core.localization.model.TextDirection
 import com.josepilas.weather.core.localization.engine.LocalizationEngine
 
 /**

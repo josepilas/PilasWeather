@@ -1,4 +1,4 @@
-package com.josepilas.weather.core.network.api
+package com.josepilas.weather.data.weather.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -40,6 +40,7 @@ data class OpenMeteoCurrent(
     @SerialName("wind_speed_10m") val windSpeed10m: Double? = null,
     @SerialName("wind_direction_10m") val windDirection10m: Int? = null,
     @SerialName("wind_gusts_10m") val windGusts10m: Double? = null,
+    @SerialName("uv_index") val uvIndex: Double? = null,
 )
 
 /** Open-Meteo "wind" object (added 2025 API revision); nullable for older responses. */

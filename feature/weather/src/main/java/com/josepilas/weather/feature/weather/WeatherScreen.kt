@@ -60,7 +60,6 @@ import com.josepilas.weather.core.localization.ui.LocalStrings
 import com.josepilas.weather.data.repositories.locations.LocationsRepository
 import com.josepilas.weather.data.repositories.settings.SettingsRepository
 import com.josepilas.weather.data.repositories.weather.WeatherRepository
-import com.josepilas.weather.feature.locations.LocationPickerBar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
@@ -68,6 +67,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import java.time.Duration
 import java.time.Instant
 import javax.inject.Inject
@@ -346,10 +346,10 @@ private fun unitShort(wind: Units.WindSpeed, t: com.josepilas.weather.core.local
 }
 
 /** Round to whole degrees; keep one decimal for K/hPa-style non-temperature values. */
-internal fun oneDecimalOrInt(v: Double, unit: Units.Temperature): String =
+fun oneDecimalOrInt(v: Double, unit: Units.Temperature): String =
     if (unit == Units.Temperature.KELVIN) String.format(java.util.Locale.US, "%.1f", v)
-    else String.format(java.util.Locale.US, "%d", kotlin.math.roundToInt(v))
+    else String.format(java.util.Locale.US, "%d", v.roundToInt())
 
 internal fun oneDecimalOrIntWind(v: Double): String =
-    if (v >= 10.0) String.format(java.util.Locale.US, "%d", kotlin.math.roundToInt(v))
+    if (v >= 10.0) String.format(java.util.Locale.US, "%d", v.roundToInt())
     else String.format(java.util.Locale.US, "%.1f", v)

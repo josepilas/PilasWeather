@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.josepilas.weather.core.common.model.Units
 import com.josepilas.weather.core.database.entity.LanguagePackEntity
-import com.josepilas.weather.core.designsystem.theme.ThemeMode
+import com.josepilas.weather.data.repositories.settings.SettingsRepository.ThemeMode
 import com.josepilas.weather.core.localization.ui.LocalStrings
 import kotlinx.coroutines.launch
 

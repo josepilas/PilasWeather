@@ -83,8 +83,10 @@ class RainViewerRadarTileSource(
     /* ext    */ ".png",
     /* base   */ arrayOf("tilecache.rainviewer.com"),
     /* copyright */ "© RainViewer",
-    /* policy */ TileSourcePolicy(2, TileSourcePolicy.FLAG_NO_BULKIST,
-        TileSourcePolicy.FLAG_USER_AGENT_MEANINGFUL),
+    /* policy */ TileSourcePolicy(
+        2,
+        TileSourcePolicy.FLAG_NO_BULK or TileSourcePolicy.FLAG_USER_AGENT_MEANINGFUL,
+    ),
 ) {
     override fun getTileURLString(pMapTileIndex: Long): String =
         "$framePrefix/256/${MapTileIndex.getZoom(pMapTileIndex)}" +

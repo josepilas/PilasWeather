@@ -7,7 +7,7 @@ import com.josepilas.weather.core.common.model.HourlyForecast
 import com.josepilas.weather.core.common.model.WeatherBundle
 import com.josepilas.weather.core.common.model.WeatherLocation
 import com.josepilas.weather.core.common.util.SunEvents
-import com.josepilas.weather.core.network.api.OpenMeteoForecastResponse
+import com.josepilas.weather.data.weather.dto.OpenMeteoForecastResponse
 import com.josepilas.weather.data.providers.ProviderCapabilities
 import com.josepilas.weather.data.providers.WeatherProvider
 import com.josepilas.weather.data.weather.api.OpenMeteoForecastApi

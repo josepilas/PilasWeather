@@ -9,7 +9,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.ActionRunCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -58,7 +58,7 @@ fun MinimalistContent(
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground(style.backgroundAlpha))
+            .then(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground(style.backgroundAlpha))
             .clickable(actionRunCallback<RefreshAction>())
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,

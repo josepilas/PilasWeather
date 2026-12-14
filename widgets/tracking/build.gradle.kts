@@ -42,6 +42,8 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:localization"))
     implementation(project(":data:repositories"))
+    implementation(project(":feature:tracking"))
+    implementation(project(":widgets:compact"))
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
     // Compose (BOM-pinned)

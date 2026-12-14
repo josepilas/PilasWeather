@@ -9,9 +9,7 @@ import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.ActionRunCallback
-import androidx.glance.appwidget.lazy.LazyRow
-import androidx.glance.appwidget.lazy.items
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -49,7 +47,7 @@ fun HorizontalContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.c
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
+            .then(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
             .clickable(actionRunCallback<RefreshAction>())
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -77,8 +75,8 @@ fun HorizontalContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.c
             data.dailyLowC?.let { Text("↓${com.josepilas.weather.widgets.shared.WidgetFmt.temperature(it)}°", style = WidgetTheme.value()) }
         }
         if (data.nextHours.isNotEmpty()) {
-            LazyRow(modifier = GlanceModifier.padding(top = 6.dp)) {
-                items(data.nextHours) { hour ->
+            Row(modifier = GlanceModifier.padding(top = 6.dp)) {
+                data.nextHours.forEach { hour ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = GlanceModifier.padding(horizontal = 6.dp),

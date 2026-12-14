@@ -1,8 +1,6 @@
 package com.josepilas.weather.widgets.shared
 
 import android.content.Context
-import androidx.glance.appwidget.GlanceId
-import androidx.glance.appwidget.updateAll
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -39,15 +37,7 @@ class SyncWorker @AssistedInject constructor(
     }
 
     private suspend fun updateAllWidgets(context: Context) {
-        listOf(
-            com.josepilas.weather.widgets.compact.CompactWidget(),
-            com.josepilas.weather.widgets.horizontal.HorizontalWidget(),
-            com.josepilas.weather.widgets.detailed.DetailedWidget(),
-            com.josepilas.weather.widgets.minimalist.MinimalistWidget(),
-            com.josepilas.weather.widgets.tracking.TrackingWidget(),
-        ).forEach { widget ->
-            runCatching { widget.updateAll(context) }.getOrNull()
-        }
+        WidgetUpdater.updateAll(context)
     }
 
     companion object {

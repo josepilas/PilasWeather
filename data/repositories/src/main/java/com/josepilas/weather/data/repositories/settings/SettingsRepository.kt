@@ -59,7 +59,7 @@ class SettingsRepository @Inject constructor(
     }
 
     /** Currently selected location (weather screens). */
-    val selectedLocationId: Flow<Long?> = store.data.map { it[SELECTED_LOCATION] }
+    val selectedLocationId: Flow<Long?> = store.data.map { it[SELECTED_LOCATION]?.toLongOrNull() }
 
     /** Widget-config per widget id: locationId — stored as "widget-<id>" keys. */
     fun widgetLocationId(widgetId: Int): Flow<Long?> =
@@ -100,7 +100,7 @@ class SettingsRepository @Inject constructor(
     suspend fun setWindUnit(unit: Units.WindSpeed) = store.edit { it[WIND_UNIT] = unit.name }
     suspend fun setPressureUnit(unit: Units.Pressure) = store.edit { it[PRESSURE_UNIT] = unit.name }
     suspend fun setPrecipitationUnit(unit: Units.Precipitation) = store.edit { it[PRECIP_UNIT] = unit.name }
-    suspend fun setSelectedLocation(id: Long) = store.edit { it[SELECTED_LOCATION] = id }
+    suspend fun setSelectedLocation(id: Long) = store.edit { it[SELECTED_LOCATION] = id.toString() }
     suspend fun setWidgetLocation(widgetId: Int, locationId: Long?) = store.edit {
         val key = stringPreferencesKey("widget_${widgetId}_location")
         if (locationId == null) it.remove(key) else it[key] = locationId.toString()

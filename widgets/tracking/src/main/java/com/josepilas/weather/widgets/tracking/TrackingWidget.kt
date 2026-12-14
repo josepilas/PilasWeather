@@ -3,6 +3,7 @@ package com.josepilas.weather.widgets.tracking
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
@@ -31,10 +32,31 @@ class TrackingWidgetReceiver : GlanceAppWidgetReceiver() {
 
 class TrackingWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val state = com.josepilas.weather.widgets.shared.WidgetStateStore.loadTracking(context, id)
+        val state = loadTrackingState(context)
         val engine = com.josepilas.weather.widgets.shared.WidgetLocales.engine(context)
         provideContent { TrackingContent(state, engine) }
     }
+}
+
+/**
+ * Tracking-widget data: the first active monitor (nearest target date),
+ * its latest snapshot, and whether a change was detected since the previous one.
+ */
+private suspend fun loadTrackingState(context: Context): TrackingWidgetState? {
+    val db = com.josepilas.weather.widgets.shared.WidgetDb.get(context)
+    val monitors = db.forecastMonitorDao().activeMonitors()
+    val monitor = monitors.minByOrNull { it.targetDate } ?: return null
+    val latest = db.forecastSnapshotDao().latest(monitor.id)
+    val changedRecently = latest?.let { snap ->
+        val previous = db.forecastSnapshotDao().timeline(monitor.id)
+            .lastOrNull { it.retrievedAtMillis < snap.retrievedAtMillis }
+        previous != null && com.josepilas.weather.tracking.ChangeDetection.detectChanges(
+            previous, snap,
+            runCatching { com.josepilas.weather.tracking.Sensitivity.valueOf(monitor.sensitivity) }
+                .getOrElse { com.josepilas.weather.tracking.Sensitivity.NORMAL },
+        ).isNotEmpty()
+    } ?: false
+    return TrackingWidgetState(monitor, latest, changedRecently)
 }
 
 @Composable
@@ -45,7 +67,7 @@ fun TrackingContent(
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
+            .then(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
             .padding(12.dp),
     ) {
         if (state == null) {
@@ -59,7 +81,7 @@ fun TrackingContent(
                 val cond = state.latest?.weatherCode?.let { WeatherCondition.fromWmoCode(it) }
                 Text(
                     glyphFor(cond ?: WeatherCondition.UNKNOWN, true),
-                    style = androidx.glance.text.TextStyle(fontSize = androidx.compose.ui.unit.sp.TextUnit(22f)),
+                    style = androidx.glance.text.TextStyle(fontSize = 22.sp),
                     modifier = GlanceModifier.padding(end = 6.dp),
                 )
                 Column {
@@ -72,7 +94,7 @@ fun TrackingContent(
                 }
                 Text(
                     if (state.changedRecently) "⚠" else "✓",
-                    style = androidx.glance.text.TextStyle(fontSize = androidx.compose.ui.unit.sp.TextUnit(18f)),
+                    style = androidx.glance.text.TextStyle(fontSize = 18.sp),
                     modifier = GlanceModifier.padding(start = 8.dp),
                 )
             }

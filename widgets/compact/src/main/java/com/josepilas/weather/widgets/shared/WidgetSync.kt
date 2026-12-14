@@ -20,12 +20,29 @@ object WidgetSync {
      * all favorites (covers per-widget location picks + fallbacks).
      */
     suspend fun refreshAll(context: Context) = withContext(Dispatchers.IO) {
-        val db = PilasDatabase.get(context)
+        val db = WidgetDb.get(context)
         val locations = db.locationDao().observeAll().first()
         locations.forEach { entity ->
             runCatching { WidgetRefresher.refreshOne(context, entity) }
         }
         Unit
+    }
+}
+
+/**
+ * Widget re-render bridge: every widget lives in its own Gradle module, so the
+ * app (which depends on all of them) registers the implementation at startup.
+ */
+object WidgetUpdater {
+    interface Updater {
+        suspend fun updateAll(context: Context)
+    }
+
+    @Volatile
+    var impl: Updater? = null
+
+    suspend fun updateAll(context: Context) {
+        impl?.updateAll(context)
     }
 }
 

@@ -18,6 +18,9 @@ import com.patrykandpatrick.vico.compose.cartesian.layer.rememberLineCartesianLa
 import com.patrykandpatrick.vico.compose.cartesian.marker.rememberDefaultCartesianMarker
 import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
 import com.patrykandpatrick.vico.compose.cartesian.rememberVicoZoomState
+import com.patrykandpatrick.vico.compose.common.component.rememberTextComponent
+import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
+import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.ColumnCartesianLayerModel
 import com.patrykandpatrick.vico.core.cartesian.data.LineCartesianLayerModel
@@ -104,9 +107,9 @@ object VicoCharts {
                 } else {
                     rememberColumnCartesianLayer()
                 },
-                startAxis = rememberStart(),
-                bottomAxis = rememberBottom(),
-                marker = rememberDefaultCartesianMarker(),
+                startAxis = VerticalAxis.rememberStart(),
+                bottomAxis = HorizontalAxis.rememberBottom(),
+                marker = rememberDefaultCartesianMarker(label = rememberTextComponent()),
             ),
             modelProducer = producer,
             modifier = Modifier.fillMaxWidth().height(200.dp),

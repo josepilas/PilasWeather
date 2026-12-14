@@ -71,28 +71,8 @@ object WidgetStateStore {
     }
 
     /**
-     * Tracking-widget data: the first active monitor (nearest target date),
-     * its latest snapshot, and whether a change notification happened in the
-     * last 24 hours (from the notification log).
+     * Ask WorkManager to run one sync now (throttled by WorkManager itself).
      */
-    suspend fun loadTracking(context: Context, glanceId: GlanceId): com.josepilas.weather.widgets.tracking.TrackingWidgetState? {
-        val db = WidgetDb.get(context)
-        val monitors = db.forecastMonitorDao().activeMonitors()
-        val monitor = monitors.minByOrNull { it.targetDate } ?: return null
-        val latest = db.forecastSnapshotDao().latest(monitor.id)
-        val changedRecently = latest?.let { snap ->
-            val previous = db.forecastSnapshotDao().timeline(monitor.id)
-                .lastOrNull { it.retrievedAtMillis < snap.retrievedAtMillis }
-            previous != null && com.josepilas.weather.tracking.ChangeDetection.detectChanges(
-                previous, snap,
-                runCatching { com.josepilas.weather.tracking.Sensitivity.valueOf(monitor.sensitivity) }
-                    .getOrElse { com.josepilas.weather.tracking.Sensitivity.NORMAL },
-            ).isNotEmpty()
-        } ?: false
-        return com.josepilas.weather.widgets.tracking.TrackingWidgetState(monitor, latest, changedRecently)
-    }
-
-    /** Ask WorkManager to run one sync now (throttled by WorkManager itself). */
     fun requestImmediateSync(context: Context) {
         val request = androidx.work.OneTimeWorkRequestBuilder<com.josepilas.weather.widgets.shared.SyncWorker>()
             .build()

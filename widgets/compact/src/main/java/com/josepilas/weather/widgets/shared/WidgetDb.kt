@@ -6,8 +6,8 @@ import com.josepilas.weather.core.common.model.WeatherBundle
 import com.josepilas.weather.core.database.PilasDatabase
 import com.josepilas.weather.core.database.entity.LanguagePackEntity
 import com.josepilas.weather.core.database.entity.LocationEntity
-import com.josepilas.weather.core.localization.LanguagePack
-import com.josepilas.weather.core.localization.TextDirection
+import com.josepilas.weather.core.localization.model.LanguagePack
+import com.josepilas.weather.core.localization.model.TextDirection
 import com.josepilas.weather.data.serialization.WeatherBundleDto
 import com.josepilas.weather.data.serialization.toBundle
 import com.josepilas.weather.core.network.pilasJson

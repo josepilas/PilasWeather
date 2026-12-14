@@ -1,4 +1,4 @@
-package com.josepilas.weather.core.database
+package com.josepilas.weather.core.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

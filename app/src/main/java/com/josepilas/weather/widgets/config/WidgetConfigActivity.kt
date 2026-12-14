@@ -81,7 +81,7 @@ class WidgetConfigActivity : ComponentActivity() {
 
         // Load saved locations + existing preference.
         androidx.compose.runtime.LaunchedEffect(Unit) {
-            locations = kotlinx.coroutines.flow.first(db.locationDao().observeAll())
+            locations = db.locationDao().observeAll().first()
             val glanceId = GlanceAppWidgetManager(this@WidgetConfigActivity)
                 .getGlanceIdBy(appWidgetId)
             selected = com.josepilas.weather.widgets.shared.WidgetStateStore

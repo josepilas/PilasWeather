@@ -138,8 +138,8 @@ class LocationsViewModel @Inject constructor(
             locationsRepository.remove(id)
             if (selectedLocationId.value == id) {
                 // Fall back to the first remaining location, if any.
-                val first = locationsRepository.observeAll().first()
-                if (first != null) settingsRepository.setSelectedLocation(first.id)
+                val remaining = locationsRepository.observeAll().first()
+                remaining.firstOrNull()?.let { settingsRepository.setSelectedLocation(it.id) }
             }
         }
     }

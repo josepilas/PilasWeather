@@ -1,14 +1,10 @@
 package com.josepilas.weather.widgets.shared
 
 import android.content.Context
-import androidx.glance.unit.ColorProvider
-import androidx.glance.color.ColorMode
 import androidx.glance.GlanceModifier
-import androidx.glance.appwidget.unit.ColorProvider as WidgetColorProvider
 import androidx.glance.background
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.FixedColor
 import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,7 +36,7 @@ object WidgetTheme {
 
 /** Unit-aware formatting for widgets. Reads DataStore unit prefs like the app. */
 object WidgetFmt {
-    suspend fun temperature(celsius: Double): String {
+    fun temperature(celsius: Double): String {
         val unit = Units.Temperature.CELSIUS // canonical; conversion applied at render
         val v = UnitConverter.temperatureCelsiusTo(celsius, unit)
         return if (v >= 10.0 || v <= -10.0) v.toInt().toString()

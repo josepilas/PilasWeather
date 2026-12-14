@@ -13,17 +13,16 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.action.ActionRunCallback
+import androidx.glance.appwidget.action.ActionCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.provideContent
-import androidx.glance.appwidget.unit.ColorProvider
 import androidx.glance.background
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
-import androidx.glance.layout.Spacing
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
@@ -32,6 +31,8 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.josepilas.weather.core.common.model.WeatherCondition
 import com.josepilas.weather.widgets.shared.WidgetData
+import com.josepilas.weather.widgets.shared.WidgetStateStore
+import com.josepilas.weather.widgets.shared.WidgetTheme
 
 /**
  * Compact widget (2×2): temperature, icon, city, condition.
@@ -62,7 +63,7 @@ fun CompactContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.core
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(com.josepilas.weather.widgets.shared.WidgetTheme.widgetBackground())
+            .then(WidgetTheme.widgetBackground())
             .clickable(actionRunCallback<RefreshAction>()),
         contentAlignment = Alignment.Center,
     ) {
@@ -92,14 +93,18 @@ fun CompactContent(data: WidgetData.WidgetWeather, t: com.josepilas.weather.core
 }
 
 /** Refresh action shared by all widgets: triggers the WorkManager sync now. */
-class RefreshAction : ActionRunCallback<Unit>() {
-    override suspend fun onRun(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
-        com.josepilas.weather.widgets.shared.WidgetStateStore.requestImmediateSync(context)
+class RefreshAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters,
+    ) {
+        WidgetStateStore.requestImmediateSync(context)
     }
 }
 
 /** Tiny glyph picker — Glance cannot draw vector paths, so we use unicode + emoji-free text glyphs. */
-internal fun glyphFor(condition: WeatherCondition, isDay: Boolean): String = when (condition) {
+fun glyphFor(condition: WeatherCondition, isDay: Boolean): String = when (condition) {
     WeatherCondition.CLEAR_SKY, WeatherCondition.MOSTLY_CLEAR -> if (isDay) "☀" else "☾"
     WeatherCondition.PARTLY_CLOUDY -> if (isDay) "⛅" else "☁"
     WeatherCondition.OVERCAST, WeatherCondition.FOG -> "☁"

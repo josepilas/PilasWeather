@@ -133,9 +133,11 @@ class SettingsViewModel @Inject constructor(
             val result = resolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
                 localizationRepository.import(reader)
             } ?: return@launch
-            importMessage.value = when {
-                result.pack != null -> "OK:${result.pack.nativeName}|${result.warnings.size}"
-                else -> "ERR:${result.errors.firstOrNull()?.toString() ?: "unknown"}"
+            val pack = result.pack
+            importMessage.value = if (pack != null) {
+                "OK:${pack.nativeName}|${result.warnings.size}"
+            } else {
+                "ERR:${result.errors.firstOrNull()?.toString() ?: "unknown"}"
             }
             localizationRepository.reinitialize()
             languageTick.value++

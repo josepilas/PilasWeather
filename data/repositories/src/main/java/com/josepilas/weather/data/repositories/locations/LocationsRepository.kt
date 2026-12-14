@@ -40,7 +40,7 @@ class LocationsRepository @Inject constructor(
         withContext(Dispatchers.IO) {
             if (query.isBlank()) return@withContext emptyList()
             runCatching {
-                geocodingApi.search(name = query.trim(), language = languageTag.take(2))
+                geocodingApi.search(query = query.trim(), language = languageTag.take(2))
                     .results.map { it.toModel() }
             }.getOrElse { emptyList() }
         }

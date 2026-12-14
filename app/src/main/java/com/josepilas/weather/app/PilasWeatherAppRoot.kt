@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
@@ -62,6 +63,13 @@ class AppRootViewModel @Inject constructor(
 ) : ViewModel() {
 
     val themeMode: StateFlow<ThemeMode> = settingsRepository.themeMode
+        .map { mode ->
+            when (mode) {
+                SettingsRepository.ThemeMode.SYSTEM -> ThemeMode.SYSTEM
+                SettingsRepository.ThemeMode.LIGHT -> ThemeMode.LIGHT
+                SettingsRepository.ThemeMode.DARK -> ThemeMode.DARK
+            }
+        }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
 
     val dynamicColor: StateFlow<Boolean> = settingsRepository.dynamicColor

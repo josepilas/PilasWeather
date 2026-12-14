@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":core:localization"))
     implementation(project(":data:repositories"))
     implementation(project(":data:providers"))
+    implementation(project(":feature:weather"))
     implementation(libs.hilt.navigation.compose)
     implementation(libs.vico.compose.m3)
     // Compose (BOM-pinned)

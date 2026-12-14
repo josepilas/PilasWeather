@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.semantics.contentDescription
@@ -25,7 +26,7 @@ import com.josepilas.weather.core.common.model.WeatherCondition
 object WeatherIcons {
 
     private fun sunPath(): androidx.compose.ui.graphics.vector.ImageVector.Builder.() -> Unit = {
-        path(fill = Color(0xFFFFC107)) {
+        path(fill = SolidColor(Color(0xFFFFC107))) {
             // circle + rays
             moveTo(12f, 6f)
             arcTo(6f, 6f, 0f, false, true, 18f, 12f)
@@ -51,49 +52,49 @@ object WeatherIcons {
         ).apply {
             when (condition) {
                 WeatherCondition.CLEAR_SKY, WeatherCondition.MOSTLY_CLEAR -> {
-                    if (isDay) path(fill = tint) {
+                    if (isDay) path(fill = SolidColor(tint)) {
                         moveTo(12f, 5f); arcTo(7f, 7f, 0f, true, true, 5f, 12f)
                         arcTo(7f, 7f, 0f, true, true, 12f, 5f); close()
-                    } else path(fill = Color(0xFFB0BEC5)) {
+                    } else path(fill = SolidColor(Color(0xFFB0BEC5))) {
                         // crescent moon
                         moveTo(15f, 3f); arcTo(9f, 9f, 0f, true, false, 21f, 13f)
                         arcTo(7f, 7f, 0f, false, true, 15f, 3f); close()
                     }
                 }
                 WeatherCondition.PARTLY_CLOUDY -> {
-                    if (isDay) path(fill = tint) {
+                    if (isDay) path(fill = SolidColor(tint)) {
                         moveTo(9f, 6f); arcTo(3.5f, 3.5f, 0f, true, true, 5.5f, 9.5f)
                         arcTo(3.5f, 3.5f, 0f, true, true, 9f, 6f); close()
                     }
-                    path(fill = Color(0xFFB0BEC5)) {
+                    path(fill = SolidColor(Color(0xFFB0BEC5))) {
                         moveTo(8f, 18f); arcTo(4f, 4f, 0f, false, true, 12f, 14f)
                         arcTo(5f, 5f, 0f, false, true, 21f, 15f); arcTo(4f, 4f, 0f, false, true, 19f, 19f)
                         lineTo(8f, 19f); arcTo(4f, 4f, 0f, false, true, 8f, 18f); close()
                     }
                 }
-                WeatherCondition.OVERCAST, WeatherCondition.FOG -> path(fill = Color(0xFF90A4AE)) {
+                WeatherCondition.OVERCAST, WeatherCondition.FOG -> path(fill = SolidColor(Color(0xFF90A4AE))) {
                     moveTo(6f, 17f); arcTo(4f, 4f, 0f, false, true, 10f, 13f)
                     arcTo(5.5f, 5.5f, 0f, false, true, 20f, 14f); arcTo(4f, 4f, 0f, false, true, 18f, 18f)
                     lineTo(6f, 18f); arcTo(4f, 4f, 0f, false, true, 6f, 17f); close()
                     moveTo(7f, 20f); lineTo(17f, 20f); lineTo(17f, 21.5f); lineTo(7f, 21.5f); close()
                 }
                 WeatherCondition.DRIZZLE, WeatherCondition.RAIN, WeatherCondition.FREEZING_RAIN -> {
-                    path(fill = Color(0xFFB0BEC5)) {
+                    path(fill = SolidColor(Color(0xFFB0BEC5))) {
                         moveTo(7f, 14f); arcTo(4f, 4f, 0f, false, true, 11f, 10f)
                         arcTo(5.5f, 5.5f, 0f, false, true, 21f, 11f); arcTo(4f, 4f, 0f, false, true, 19f, 15f)
                         lineTo(7f, 15f); arcTo(4f, 4f, 0f, false, true, 7f, 14f); close()
                     }
-                    path(stroke = Color(0xFF4FC3F7), strokeLineWidth = 1.8f) {
+                    path(stroke = SolidColor(Color(0xFF4FC3F7)), strokeLineWidth = 1.8f) {
                         moveTo(9f, 17f); lineTo(8f, 20f); moveTo(13f, 17f); lineTo(12f, 20f); moveTo(17f, 17f); lineTo(16f, 20f)
                     }
                 }
                 WeatherCondition.SNOW, WeatherCondition.SNOW_GRAINS, WeatherCondition.SNOW_SHOWERS -> {
-                    path(fill = Color(0xFFB0BEC5)) {
+                    path(fill = SolidColor(Color(0xFFB0BEC5))) {
                         moveTo(7f, 13f); arcTo(4f, 4f, 0f, false, true, 11f, 9f)
                         arcTo(5.5f, 5.5f, 0f, false, true, 21f, 10f); arcTo(4f, 4f, 0f, false, true, 19f, 14f)
                         lineTo(7f, 14f); arcTo(4f, 4f, 0f, false, true, 7f, 13f); close()
                     }
-                    path(fill = Color(0xFF81D4FA)) {
+                    path(fill = SolidColor(Color(0xFF81D4FA))) {
                         moveTo(9f, 17f); arcTo(1.1f, 1.1f, 0f, true, true, 6.8f, 17f)
                         arcTo(1.1f, 1.1f, 0f, true, true, 9f, 17f); close()
                         moveTo(13f, 19.5f); arcTo(1.1f, 1.1f, 0f, true, true, 10.8f, 19.5f)
@@ -103,17 +104,17 @@ object WeatherIcons {
                     }
                 }
                 WeatherCondition.THUNDERSTORM, WeatherCondition.THUNDERSTORM_WITH_HAIL -> {
-                    path(fill = Color(0xFFB0BEC5)) {
+                    path(fill = SolidColor(Color(0xFFB0BEC5))) {
                         moveTo(7f, 13f); arcTo(4f, 4f, 0f, false, true, 11f, 9f)
                         arcTo(5.5f, 5.5f, 0f, false, true, 21f, 10f); arcTo(4f, 4f, 0f, false, true, 19f, 14f)
                         lineTo(7f, 14f); arcTo(4f, 4f, 0f, false, true, 7f, 13f); close()
                     }
-                    path(fill = Color(0xFFFFC107)) {
+                    path(fill = SolidColor(Color(0xFFFFC107))) {
                         moveTo(12f, 14f); lineTo(9.5f, 18f); lineTo(12f, 18f); lineTo(10.5f, 22f)
                         lineTo(15f, 16.5f); lineTo(12.5f, 16.5f); lineTo(14f, 14f); close()
                     }
                 }
-                WeatherCondition.UNKNOWN -> path(fill = Color(0xFF90A4AE)) {
+                WeatherCondition.UNKNOWN -> path(fill = SolidColor(Color(0xFF90A4AE))) {
                     moveTo(12f, 4f); lineTo(20f, 18f); lineTo(4f, 18f); close()
                 }
             }
